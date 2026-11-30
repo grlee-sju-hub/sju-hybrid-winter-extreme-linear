@@ -67,30 +67,28 @@ Final MLR predictors per predictand. Coefficients (**β**) are standardised (z-s
 │   ├── 01_make_predictor_index.py # predictor-pool construction (mask → cluster → index → screen)
 │   ├── 02_select_mlr.py           # best-subset MLR selection (LOOCV + VIF)
 │   └── 03_forecast_hybrid.py      # hybrid forecast (observed leads + C3S-MME L0)
-├── data/                          # input data (not included — see data/README.md)
+├── data/                          # processed index files INCLUDED (see data/README.md)
 ├── requirements.txt
 └── README.md
 ```
 
 ## Data
 
-Raw datasets are **not included** (size / licensing). Place inputs under `./data/` (or set the path at the top of each script). Required inputs and sources:
+The small **processed index files** that the scripts read are **included under `./data/`** (see `data/README.md`); the raw gridded fields are not distributed. Sources:
 
-- **ERA5** monthly atmospheric fields — Copernicus Climate Data Store (CDS).
-- **C3S seasonal multi-model** hindcast/forecast (L0 dynamical predictors) — CDS.
-- **EC/EW index** `ERA5_DJF_{EC,EW}_index_1979-2024.nc` (ERA5-based percentile count over Korea).
-
-See `data/README.md` for the expected file list and format.
+- **ERA5** reanalysis — EC/EW predictand index and the screened predictor pool (`predictor_accepted_era5.npz`) — Copernicus Climate Data Store (CDS).
+- **C3S seasonal multi-model** forecast of the concurrent L0 predictors (MME + full ensemble) — CDS.
 
 ## Usage
 
 ```bash
 pip install -r requirements.txt
-# place inputs under ./data  (see data/README.md)
-python src/00_corr_leads.py          # teleconnection correlations
-python src/01_make_predictor_index.py # build predictor pool
+# the processed index files are already in ./data (see data/README.md)
 python src/02_select_mlr.py EC_day    # final MLR selection (EC_day | EW_day)
-python src/03_forecast_hybrid.py      # hybrid skill / forecast
+python src/03_forecast_hybrid.py      # hybrid skill / forecast (runs out-of-the-box)
+# rebuilding the predictor pool below additionally needs the raw ERA5 fields (not distributed):
+# python src/00_corr_leads.py
+# python src/01_make_predictor_index.py
 ```
 
 ## References
