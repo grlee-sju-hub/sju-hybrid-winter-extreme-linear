@@ -1,7 +1,8 @@
 # Data
 
-Raw datasets are **not distributed** in this repository (size and licensing).
-Place the required inputs in this directory (or edit the path at the top of each script in `../src/`).
+The small **processed index files** that the forecast scripts in `../src/` read are **included in this directory**. The raw gridded ERA5 / C3S fields — used only to *derive* these indices or to rebuild the full predictor pool — are not distributed (size); see the sources below.
+
+> Contains *modified Copernicus Climate Change Service and ERA5 information*; neither the European Commission nor ECMWF is responsible for any use of it.
 
 ## Required inputs
 
@@ -35,9 +36,9 @@ For the L0 predictors **DJF T2M** and **DJF T850**, two forms are required (the 
 
 Source: C3S seasonal multi-model forecasts — Copernicus CDS.
 
-### Produced by the code (not uploaded)
+### Also included (reproducible by the code)
 
-`predictor_accepted_era5.npz` — from `src/01_make_predictor_index.py`.
+`predictor_accepted_era5.npz` — the screened predictor pool (included here; also reproducible via `src/01_make_predictor_index.py`).
 
 > Note: the shared pool-builder `01_make_predictor_index.py` screens a broader set of ERA5 monthly fields and also references the summer `ERA5_JA_CDHD_index_1979-2024.nc`; the five fields above are what the **final EC/EW models** use.
 
